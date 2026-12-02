@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d5202b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japan HQ">
+<link rel="apple-touch-icon" href="icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Japan Trip HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: streetwear graphic tee. White ground, one loud red print, thin black rule + spaced mono subline, black neck-tag labels. Photo-first tiles, words on tap. */
+:root{
+  --paper:#fbfbf8; --ink:#0e0e0e; --red:#d5202b; --on-red:#ffffff; --grey:#7c7c78; --soft:#efefea; --shade:rgba(0,0,0,.72);
+  --tab:#0e0e0e; --tab-ink:#f4f4f0;
+  --f-print:'Dela Gothic One','Hiragino Sans','Yu Gothic',Impact,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0c0c0c; --ink:#f2f2ee; --red:#ff3a45; --on-red:#0c0c0c; --grey:#9a9a94; --soft:#1b1b1a; --shade:rgba(0,0,0,.78);
+  --tab:#f2f2ee; --tab-ink:#0c0c0c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0c0c0c; --ink:#f2f2ee; --red:#ff3a45; --on-red:#0c0c0c; --grey:#9a9a94; --soft:#1b1b1a; --shade:rgba(0,0,0,.78);
+  --tab:#f2f2ee; --tab-ink:#0c0c0c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px calc(92px + env(safe-area-inset-bottom,0px))}
+.view{display:flex;flex-direction:column;gap:30px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+img{display:block}
+
+/* neck tag */
+.tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:var(--ink);color:var(--paper);font:700 11px/1 var(--f-mono);letter-spacing:.14em;padding:6px 8px 5px;text-transform:uppercase}
+.tag b{font-family:var(--f-print);font-weight:400;letter-spacing:0;font-size:12px}
+
+/* the print: big red katakana + rule + spaced subline */
+.print{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.print h1,.print h2{font-family:var(--f-print);font-weight:400;color:var(--red);margin:0;line-height:.95;letter-spacing:-.02em;transform:skewX(-6deg);transform-origin:left bottom}
+.print h1{font-size:clamp(58px,19vw,120px)}
+.print h2{font-size:clamp(34px,10vw,54px)}
+.print .sub{font:700 11px/1 var(--f-mono);letter-spacing:.32em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:7px;min-width:62%}
+
+/* countdown */
+.count{display:flex;align-items:flex-end;gap:12px}
+.count b{font-family:var(--f-print);font-weight:400;font-size:clamp(84px,26vw,150px);line-height:.8;color:var(--ink)}
+.count span{font:700 12px/1.3 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;padding-bottom:6px}
+.count span em{font-style:normal;color:var(--red)}
+
+/* horizontal rails */
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.rail::-webkit-scrollbar{display:none}
+.city{position:relative;flex:0 0 42%;max-width:220px;aspect-ratio:3/4.4;scroll-snap-align:start;overflow:hidden;background:var(--ink);color:#fff;text-decoration:none}
+.city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.75))}
+.city .kj{position:absolute;left:10px;bottom:34px;z-index:1;font-family:var(--f-print);font-size:46px;line-height:1}
+.city .dt{position:absolute;left:10px;bottom:12px;z-index:1;font:700 11px var(--f-mono);letter-spacing:.14em}
+.city .kana{position:absolute;top:10px;left:0;z-index:1;background:var(--red);color:#fff;font-family:var(--f-print);font-size:13px;padding:4px 8px}
+.city.now{outline:4px solid var(--red);outline-offset:-4px}
+
+/* photo tiles */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;aspect-ratio:1/1.15;overflow:hidden;background:var(--ink);color:#fff;border:0;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;display:block;width:100%;min-width:0}
+.tile.wide{grid-column:1/-1;aspect-ratio:16/10}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.82))}
+.tile .cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:3px}
+.tile .cap b{font-family:var(--f-print);font-weight:400;font-size:16px;line-height:1.15;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.tile.wide .cap b{font-size:clamp(24px,7vw,36px)}
+.tile .cap small{font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.stk{position:absolute;top:8px;left:8px;z-index:2;background:var(--red);color:#fff;font:700 11px/1 var(--f-mono);letter-spacing:.1em;padding:5px 7px 4px}
+.stk.k{font-family:var(--f-print);font-size:15px;letter-spacing:0;padding:4px 6px}
+.saved-dot{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+/* type-only tile: when there's no photo, the print is the picture */
+.tile.type{background:var(--red);color:var(--on-red)}
+.tile.type::after{display:none}
+.tile.type .big{position:absolute;right:-6%;top:-4%;font-family:var(--f-print);font-size:150px;line-height:1;color:rgba(255,255,255,.22);pointer-events:none}
+.tile.type .stk{background:var(--ink);color:var(--paper)}
+.tile.type.alt{background:var(--ink);color:var(--paper)}
+.tile.type.alt .big{color:var(--red);opacity:.9}
+.tile.type.alt .stk{background:var(--red);color:#fff}
+
+/* section heading (small print) */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sh h3{margin:0;font-family:var(--f-print);font-weight:400;font-size:26px;color:var(--red);line-height:1}
+.sh span{font:700 10.5px var(--f-mono);letter-spacing:.24em;text-transform:uppercase}
+.sh a{font:700 10.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid}
+
+/* book-ahead list */
+.todo{display:flex;flex-direction:column}
+.todo div{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--soft);align-items:baseline}
+.todo .w{font:700 13px var(--f-mono);color:var(--red)}
+.todo .w.later{color:var(--ink)}
+.todo b{font-weight:800;font-size:14.5px}
+.todo small{display:block;color:var(--grey);font-size:12.5px}
+
+/* days */
+.days{display:flex;flex-direction:column}
+.days details{border-bottom:1px solid var(--soft)}
+.days summary{list-style:none;display:grid;grid-template-columns:52px 1fr 20px;gap:10px;align-items:center;padding:11px 0;cursor:pointer}
+.days summary::-webkit-details-marker{display:none}
+.days summary .d{font:700 12px/1.15 var(--f-mono)}
+.days summary .d i{font-style:normal;color:var(--red);display:block;font-size:10.5px;letter-spacing:.12em}
+.days summary b{font-weight:800;font-size:14.5px}
+.days summary::after{content:"+";font:700 16px var(--f-mono);text-align:right}
+.days details[open] summary::after{content:"−"}
+.days .today summary{color:var(--red)}
+.days .pl{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 12px 62px}
+.days .pl span{font-size:12px;border:1.5px solid var(--ink);padding:2px 8px}
+.daycity{font-family:var(--f-print);font-size:13px;background:var(--ink);color:var(--paper);padding:4px 8px;align-self:flex-start;margin-top:12px}
+
+/* boarding pass */
+.pass{display:grid;grid-template-columns:1fr 64px;border:2px solid var(--ink);background:var(--paper);min-width:0}
+.pass .main{padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pass .stub{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;border-left:2px dashed var(--paper)}
+.pass .stub span{writing-mode:vertical-rl;font-family:var(--f-print);font-size:22px;letter-spacing:.1em}
+.pass.empty .stub{background:var(--ink);color:var(--paper)}
+.legs-r{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:10px}
+.legs-r .c{font-family:var(--f-print);font-size:clamp(40px,13vw,60px);line-height:.9}
+.legs-r .c small{display:block;font:700 10.5px var(--f-mono);letter-spacing:.14em;margin-top:6px}
+.legs-r .line{height:2px;background:var(--ink);margin-bottom:22px;position:relative}
+.legs-r .line::after{content:"✈";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--paper);padding:0 6px;font-size:15px}
+.kvs{display:flex;flex-wrap:wrap;gap:8px 20px}
+.kvs div{display:flex;flex-direction:column}
+.kvs small{font:700 9.5px var(--f-mono);letter-spacing:.18em;color:var(--grey);text-transform:uppercase}
+.kvs span{font:700 15px var(--f-mono)}
+.rails{display:flex;flex-direction:column}
+.rails > div{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.rails .d{font:700 12px var(--f-mono);color:var(--red)}
+.rails b{font-family:var(--f-print);font-weight:400;font-size:16px}
+.rails ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.rails li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rails li em{font-style:normal;font:500 12px var(--f-mono);color:var(--grey);white-space:nowrap}
+.bk{font:700 9.5px var(--f-mono);letter-spacing:.06em;padding:2px 5px;margin-left:6px;background:var(--ink);color:var(--paper)}
+.bk.ex{background:var(--red);color:#fff}
+
+/* hotel cards */
+.stay{position:relative;overflow:hidden;background:var(--ink);color:#fff;aspect-ratio:4/3.3;min-width:0}
+.stay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stay::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 35%,rgba(0,0,0,.85))}
+.stay .in{position:absolute;inset:0;z-index:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.stay .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.stay .photo-note{position:absolute;right:10px;top:72px;z-index:2;font:700 9.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:3px 6px}
+.stay .kj{font-family:var(--f-print);font-size:52px;line-height:.9}
+.stay .n{background:var(--red);color:#fff;font-family:var(--f-print);font-size:30px;line-height:1;padding:6px 10px;text-align:center}
+.stay .n small{display:block;font:700 9px var(--f-mono);letter-spacing:.16em}
+.stay h4{margin:0;font-family:var(--f-print);font-weight:400;font-size:clamp(18px,5vw,24px);line-height:1.15;text-wrap:balance}
+.stay .dates{font:700 14px var(--f-mono);letter-spacing:.06em;margin-top:6px}
+.stay .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 13px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.stay .btn{border-color:#fff;background:#fff;color:#0e0e0e}
+
+/* filters */
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);display:flex;flex-direction:column;gap:6px;padding-block:8px;margin-block:-8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;font:700 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.chips button .k{font-family:var(--f-print);font-size:13px;letter-spacing:0;margin-right:4px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.meta-line{font:700 10.5px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.empty{padding:40px 10px;text-align:center;font:700 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.note{font:500 12.5px var(--f-mono);border:2px dashed var(--ink);padding:12px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88vh;overflow-y:auto;background:var(--paper);border-top:3px solid var(--red);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet .hero{position:relative;aspect-ratio:16/10;max-height:46vh;width:100%;background:var(--ink);overflow:hidden}
+.sheet .hero img{width:100%;height:100%;object-fit:cover}
+.sheet .hero.type{background:var(--red);display:flex;align-items:center;justify-content:center;aspect-ratio:16/7}
+.sheet .hero.type span{font-family:var(--f-print);font-size:110px;color:#fff;line-height:1}
+.sheet .body{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-direction:column;gap:12px}
+.sheet h3{margin:0;font-family:var(--f-print);font-weight:400;font-size:clamp(24px,7vw,32px);line-height:1.1;color:var(--red);text-wrap:balance}
+.sheet p{margin:0;font-size:15px;max-width:62ch}
+.sheet .x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:0;background:var(--paper);color:var(--ink);font:700 20px var(--f-mono);cursor:pointer}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);border:2px solid var(--ink)}
+.facts div{background:var(--paper);padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.facts div.full{grid-column:1/-1}
+.facts small{font:700 9.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.facts span{font-weight:600;font-size:13.5px}
+.facts .fit span{color:var(--red)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.heart[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+
+/* credits */
+.credits summary{cursor:pointer;font:700 10.5px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.credits ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--grey)}
+
+/* tab bar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tab);color:var(--tab-ink);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;text-decoration:none;color:inherit;opacity:.6}
+nav.tabs a .k{font-family:var(--f-print);font-size:22px;line-height:1}
+nav.tabs a small{font:700 9px var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
+nav.tabs a[aria-current="page"]{opacity:1;color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.city{flex-basis:30%}}
+</style>
+
+<div class="wrap">
+  <section class="view" id="v-home">
+    <span class="tag"><b>旅</b> Trip HQ.</span>
+    <div class="print"><h1>ニッポン</h1><div class="sub">Robbie &amp; Carly · 02.13 — 02.24.27</div></div>
+    <div class="count" id="countdown"></div>
+    <div class="rail" id="cities"></div>
+    <div class="sh"><h3>ビッグワン</h3><span>The big ones</span></div>
+    <div class="grid" id="highlights"></div>
+    <div class="sh"><h3>ヨヤク</h3><span>Book ahead</span></div>
+    <div class="todo" id="todo"></div>
+    <div class="sh"><h3>ニッテイ</h3><a href="https://claude.ai/artifact/BvNpGTbhERxYBjNJXZkuJu" target="_blank" rel="noopener">Full itinerary ↗</a></div>
+    <div class="days" id="daylist"></div>
+    <details class="credits"><summary>Photo credits</summary><ul id="credits"></ul></details>
+  </section>
+
+  <section class="view" id="v-flights" hidden>
+    <span class="tag"><b>飛</b> Flights.</span>
+    <div class="print"><h1>フライト</h1><div class="sub">Air + rail · 11 nights</div></div>
+    <div id="flights" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="sh"><h3>シンカンセン</h3><span>Rail legs</span></div>
+    <div class="rails" id="legs"></div>
+    <div class="meta-line"><span class="bk ex">SMART-EX</span> app &nbsp; <span class="bk">STATION</span> at station &nbsp; <span class="bk ex">BOOK JAN</span> 1 month out</div>
+  </section>
+
+  <section class="view" id="v-hotels" hidden>
+    <span class="tag"><b>宿</b> Hotels.</span>
+    <div class="print"><h1>ホテル</h1><div class="sub">5 stays · 02.13 — 02.24</div></div>
+    <div id="hotels" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section class="view" id="v-activities" hidden>
+    <span class="tag"><b>遊</b> Activities.</span>
+    <div class="print"><h1>アソビ</h1><div class="sub">Tours · classes · spots</div></div>
+    <div class="filters"><div class="chips" id="f-city"></div><div class="chips" id="f-cat"></div></div>
+    <div class="meta-line" id="act-count"></div>
+    <div class="grid" id="acts"></div>
+  </section>
+
+  <section class="view" id="v-events" hidden>
+    <span class="tag"><b>祭</b> Events.</span>
+    <div class="print"><h1>イベント</h1><div class="sub">Only while we're there</div></div>
+    <div class="filters"><div class="chips" id="f-ev"></div></div>
+    <div class="note" id="ev-status">Loading tracked events…</div>
+    <div class="grid" id="events"></div>
+  </section>
+</div>
+
+<div id="sheet-root"></div>
+
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <a href="#home" data-v="home"><span class="k">旅</span><small>Home</small></a>
+  <a href="#flights" data-v="flights"><span class="k">飛</span><small>Flights</small></a>
+  <a href="#hotels" data-v="hotels"><span class="k">宿</span><small>Hotels</small></a>
+  <a href="#activities" data-v="activities"><span class="k">遊</span><small>Do</small></a>
+  <a href="#events" data-v="events"><span class="k">祭</span><small>Events</small></a>
+</div></nav>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:null;
+const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const viator=q=>'https://www.viator.com/searchResults/all?text='+encodeURIComponent(q);
+const gyg=q=>'https://www.getyourguide.com/s/?q='+encodeURIComponent(q);
+const IMG=n=>'img/'+n+'.jpg';
+
+/* ---------- trip data (from the "Japan Feb 2027" itinerary) ---------- */
+const CITIES=[
+ {id:'tokyo',kj:'東京',en:'Tokyo',from:'2027-02-13',to:'2027-02-16',n:3,hotel:'Mitsui Garden Hotel Ginza Premier',type:'Hotel',area:'Ginza, Chūō',note:'Walk to Tsukiji Outer Market and the Ginza department-store food halls. Subway to Shinjuku for the Romancecar on checkout day.'},
+ {id:'hakone',kj:'箱根',en:'Hakone',from:'2027-02-16',to:'2027-02-18',n:2,hotel:'Hakone Hoshi no Akari',type:'Ryokan',area:'Hakone, Kanagawa',note:'Ryokan stay: dinner and breakfast are usually set times, so confirm your kaiseki slot at check-in. Onsen evenings.'},
+ {id:'nagano',kj:'長野',en:'Nagano',from:'2027-02-18',to:'2027-02-20',n:2,hotel:'Hotel Metropolitan Nagano',type:'Hotel',area:'Next to Nagano Station',note:'Attached to the station, so the snow monkey buses and the Matsumoto train leave from right outside. Pack real winter boots for Jigokudani.'},
+ {id:'osaka',kj:'大阪',en:'Osaka',from:'2027-02-20',to:'2027-02-22',n:2,hotel:'Villa Fontaine Grand Osaka Umeda',type:'Hotel',area:'Umeda, Kita-ku',note:'Umeda to Universal City is about 15 min on JR (change at Nishikujo). Hankyu Umeda food hall is a few minutes away.'},
+ {id:'kyoto',kj:'京都',en:'Kyoto',from:'2027-02-22',to:'2027-02-24',n:2,hotel:'The Celestine Kyoto Gion',type:'Hotel',area:'Gion, Higashiyama',note:'Steps from Yasaka Shrine and Gion. Ask the front desk the night before departure about forwarding luggage (takkyubin) so you are not hauling bags to Narita.'}
+];
+const DAYS=[
+ ['tokyo','2027-02-13','Arrival + Daikoku PA',['Land & settle in','Daikoku PA car meet (eve)']],
+ ['tokyo','2027-02-14',"Valentine's Day ❤️",['Tsukiji Outer Market','Nezu Shrine','Yanaka village','Kamachiku lunch','Shimokitazawa','Big Love Records','Grandfathers Tokyo']],
+ ['tokyo','2027-02-15',"Valentine's omakase ❤️ + Tokyo exploration",['Nakano Broadway','Mizutani Camera','Record digging','Omakase dinner']],
+ ['hakone','2027-02-16','Travel to Hakone + slow afternoon',['Romancecar from Shinjuku','Cooking class','Onsen evening']],
+ ['hakone','2027-02-17','Hakone Loop + Fuji views',['Ropeway + Lake Ashi','Mt. Fuji views','Open Air Museum']],
+ ['nagano','2027-02-18','Travel to Nagano',['Hakone → Odawara → Tokyo → Nagano','Zenkoji Temple','Evening in town']],
+ ['nagano','2027-02-19','Snow Monkeys + Matsumoto',['❄️ Jigokudani Snow Monkey Park','Matsumoto Castle','Nawate-dori & Nakamachi']],
+ ['osaka','2027-02-20','Travel to Osaka + Dotonbori',['Nagano → Tokyo → Shin-Osaka','Dotonbori wander','Tokito dinner','Sumiyaki Unafuji','BB Amemura']],
+ ['osaka','2027-02-21','Universal Studios Japan 🎢',['Super Nintendo World','Harry Potter','Gui\'s Burger']],
+ ['kyoto','2027-02-22','Arrive Kyoto + Eastern Kyoto',['Philosopher\'s Path','Nanzen-ji','Gion wander','Pontocho dinner']],
+ ['kyoto','2027-02-23','Amanohashidate day trip',['Hashidate Express ~2 hrs each way','Sand spit viewpoint','Kasamatsu Park']],
+ ['kyoto','2027-02-24','Fly home',['Kyoto → Tokyo → NRT','UA78 17:15']]
+];
+const HIGHLIGHTS=[
+ {big:1,date:'SUN FEB 21',title:'Universal Studios Japan',city:'Osaka',body:'Super Nintendo World, Donkey Kong Country and Harry Potter. Sunday crowds, so get Express Pass and a Nintendo World timed entry.'},
+ {date:'SAT FEB 13',title:'Daikoku PA car meet',city:'Yokohama, from Tokyo'},
+ {date:'MON FEB 15',title:"Valentine's omakase",city:'Tokyo'},
+ {date:'TUE FEB 16',title:'Ryokan + onsen',city:'Hakone'},
+ {date:'WED FEB 17',title:'Mt. Fuji from Lake Ashi',city:'Hakone'},
+ {date:'FRI FEB 19',title:'Snow monkeys in the hot spring',city:'Jigokudani, Nagano'},
+ {date:'TUE FEB 23',title:'Amanohashidate',city:'Kyoto day trip'}
+];
+const TODO=[
+ {when:'NOW',title:'USJ tickets + Express Pass',body:'Feb 21 is a Sunday. Express Passes sell out first and include the Super Nintendo World entry.'},
+ {when:'NOW',title:'Nintendo Museum (Uji, near Kyoto)',body:'Tickets are sold by lottery months ahead. Check whether the Feb window is still open.'},
+ {when:'DEC 26',title:'Yu-Gi-Oh! Art Works exhibition',body:'Timed tickets for Jan 18–Feb 21 open Dec 26 at 10:00 JST (Dec 25, 8pm ET) on e+. Walkable from the Ginza hotel.'},
+ {when:'JAN 10',title:'Ghibli Museum, Mitaka',body:'February tickets go on sale Jan 10 at 10:00 JST (Jan 9, 8pm ET) and go fast.'},
+ {when:'JAN 14',title:'Pokémon Café (Tokyo or Osaka)',body:'Reservations open 31 days ahead at 18:00 JST.'},
+ {when:'JAN 16',title:'Romancecar, Shinjuku → Hakone',body:'Opens one month out in the Odakyu app. Pick a window seat on the left.'},
+ {when:'2 WKS',title:'Shibuya Sky at sunset',body:'Sunset slots go first. Tokyo sunset in mid-Feb is about 5:25pm.'}
+];
+const LEGS=[
+ {d:'FEB 16',t:'Tokyo → Hakone',l:[['Ginza → Shinjuku (subway)','~20 min',''],['Odakyu Romancecar → Hakone-Yumoto','~85 min','bk']],n:'Not covered by JR. Separate Romancecar ticket.'},
+ {d:'FEB 18',t:'Hakone → Nagano',l:[['Hakone-Yumoto → Odawara (Tozan line)','~15 min','st'],['Odawara → Tokyo (Tokaido Shinkansen)','~35 min','ex'],['Tokyo → Nagano (Hokuriku Shinkansen)','~1.5 hrs','ex']],n:'Change at Tokyo Station, same building. About 2.5 hrs total.'},
+ {d:'FEB 20',t:'Nagano → Osaka',l:[['Nagano → Tokyo (Hokuriku Shinkansen)','~1.5 hrs','ex'],['Tokyo → Shin-Osaka (Tokaido Shinkansen)','~2.5 hrs','ex'],['Shin-Osaka → Umeda','~10 min','st']],n:'About 4 hrs total. Arrive mid-afternoon.'},
+ {d:'FEB 22',t:'Osaka → Kyoto',l:[['Shin-Osaka → Kyoto (Shinkansen)','~15 min','ex']],n:'Or JR Special Rapid from Osaka Station (~30 min), no booking needed.'},
+ {d:'FEB 24',t:'Kyoto → Narita',l:[['Kyoto → Tokyo (Tokaido Shinkansen)','~2.5 hrs','ex'],["Tokyo → NRT (Narita Express)",'~60 min','st']],n:'Flight 17:15. Leave Kyoto by 11am at the latest.'}
+];
+
+/* ---------- activities ---------- */
+const CATS={food:'Food',culture:'Culture',anime:'Anime & games',cars:'Cars',art:'Art & flowers',shop:'Shopping',music:'Music',nature:'Nature & onsen'};
+const A=(id,city,cat,who,title,body,price,dur,fit,q,extra)=>({id,city,cat,who,title,body,price,dur,fit,q,extra});
+const ACTS=[
+ // Tokyo
+ A('t-sumo','tokyo','culture','both','Sumo morning practice at a Ryogoku stable','Watch wrestlers train up close in a real heya, usually with a guide explaining what is going on. No tournament in Tokyo in February, so this is the best sumo you can see on this trip.','¥15,000–25,000 pp','2–3 hrs, ~7:30am','Mon Feb 15 morning, before Nakano','Tokyo sumo morning practice'),
+ A('t-daikoku','tokyo','cars','robbie','Daikoku PA night tour in a JDM car','Ride out in a GT-R, R34 or modified car with hotel pickup. Daikoku is hard to reach or leave without a car, so a tour solves the logistics. Turnout varies with weather and police.','~$115–160 pp','4–5 hrs, evening','Sat Feb 13 (already on the plan)','Daikoku PA car meet tour'),
+ A('t-samurai','tokyo','culture','both','Samurai sword + kyudo archery lesson','Hands-on katana and Japanese archery in Asakusa, taught in English. Small groups.','¥13,000–15,000 pp','1.5–2 hrs','Mon Feb 15','Tokyo samurai sword experience'),
+ A('t-samurai-pro','tokyo','culture','robbie','Swordsmanship + horseback archery with masters','The serious version: real martial-arts instructors, top-rated reviews. Outside central Tokyo (Machida), so it takes half a day.','¥25,000–30,000 pp','Half day','Only if you drop something on Feb 15','samurai swordsmanship horseback archery Tokyo'),
+ A('t-sushi','tokyo','food','both','Sushi-making class at Tsukiji','Roll and shape your own nigiri with a pro chef. Pairs well with the Tsukiji Outer Market walk.','~¥7,000 pp','90 min','Sun Feb 14 morning','Tsukiji sushi making class'),
+ A('t-wagyu','tokyo','food','both','Wagyu sushi class','Hands-on wagyu nigiri with lunch included, in a central Tokyo kitchen studio.','~¥16,000 pp','90 min','Mon Feb 15 lunch','wagyu sushi making class Tokyo'),
+ A('t-ikebana','tokyo','art','carly','Ikebana class at Sogetsu (in English)','The Sogetsu school runs an English-language class every Monday 10:30–12:30 in Akasaka. That lines up with Monday Feb 15.','~¥4,000–6,000','2 hrs, Mon only','Mon Feb 15, 10:30am','Sogetsu ikebana international class',{url:'https://www.sogetsu.or.jp/e/experience/'}),
+ A('t-teamlab','tokyo','art','carly','teamLab Planets (Toyosu)','Walk barefoot through water rooms and a floating flower garden. 15 min from Ginza.','~¥4,000 pp','2 hrs','Sun Feb 14 evening','teamLab Planets Tokyo'),
+ A('t-depachika','tokyo','food','carly','Ginza department-store food halls','Mitsukoshi and Matsuya basements, a short walk from the hotel: wagashi, fruit, bento and Valentine chocolate counters at their busiest.','Free to browse','1 hr','Any evening in Tokyo','Ginza Mitsukoshi depachika',{url:gmap('Ginza Mitsukoshi')}),
+ A('t-ginza-shop','tokyo','shop','carly','Ginza Six, Itoya and Dover Street Market','Design stores, stationery (Itoya is 12 floors) and fashion, all near the hotel.','Free to browse','2 hrs','Sat Feb 13 or any spare hour','Ginza Six',{url:gmap('Ginza Six')}),
+ A('t-ghibli','tokyo','anime','both','Ghibli Museum, Mitaka','Hand-drawn exhibits, an exclusive short film and the rooftop robot. Tickets only by advance date-and-time sale.','¥1,000 pp','2–3 hrs','Mon Feb 15 (near Nakano on the Chūō line)','Ghibli Museum tickets',{url:'https://www.ghibli-museum.jp/en/'}),
+ A('t-akiba','tokyo','anime','robbie','Akihabara retro games + anime guided walk','A local guide takes you to retro game shops, arcades and the multi-floor figure stores, without wasting time on tourist traps.','~¥8,000–12,000 pp','3 hrs','Sun Feb 14 morning swap','Akihabara anime tour'),
+ A('t-shibuya','tokyo','anime','robbie','Shibuya Parco: Nintendo Tokyo, Pokémon Center, Jump Shop','Three of the best character stores in one building, plus Capcom Store.','Free','1–2 hrs','Any evening','Nintendo Tokyo Shibuya Parco',{url:gmap('Shibuya Parco')}),
+ A('t-shibuyasky','tokyo','nature','both','Shibuya Sky at sunset','Open-air rooftop over the scramble. Book the sunset slot.','~¥2,500 pp','1 hr','Sun Feb 14 ~5pm','Shibuya Sky tickets',{url:'https://www.shibuya-scramble-square.com/sky/'}),
+ A('t-golden-gai','tokyo','food','both','Shinjuku izakaya + Golden Gai food tour','Yakitori alleys, standing bars and a guide to get you into the tiny places that do not usually take tourists.','~¥15,000 pp','3 hrs','Sat Feb 13 if you skip Daikoku','Shinjuku izakaya food tour'),
+ A('t-listening','tokyo','music','robbie','Listening bars: Ginza Music Bar, JBS Shibuya','Vinyl-only bars with serious sound systems. JBS is a soul and jazz record wall run by one owner; Ginza Music Bar is a short walk from the hotel.','Drinks only','Evening','After record digging on Feb 15','Ginza Music Bar',{url:gmap('Ginza Music Bar Tokyo')}),
+ // Hakone
+ A('h-cook','hakone','food','both','Japanese cooking class in Hakone','Already penciled in for arrival afternoon. Search for small-group classes near Hakone-Yumoto so you are not commuting with bags.','~¥10,000–15,000 pp','2–3 hrs','Tue Feb 16 afternoon','Hakone cooking class'),
+ A('h-pola','hakone','art','both','Pola Museum of Art','Monet, Renoir and Japanese modern art in a glass building in the forest, with a short woodland trail.','~¥1,800 pp','1.5 hrs','Wed Feb 17, on the loop bus','Pola Museum of Art Hakone',{url:gmap('Pola Museum of Art')}),
+ A('h-glass','hakone','art','carly','Hakone Glass Forest','Venetian glass museum and garden, with crystal arches that catch the light on clear days.','~¥1,800 pp','1 hr','Wed Feb 17','Hakone Glass Forest',{url:gmap('Hakone Glass Forest')}),
+ A('h-torii','hakone','culture','both','Hakone Shrine lakeside torii','The red gate standing in Lake Ashi. Go early, as the photo line gets long.','Free','45 min','Wed Feb 17 morning','Hakone Shrine',{url:gmap('Hakone Shrine')}),
+ A('h-yosegi','hakone','shop','carly','Yosegi-zaiku marquetry workshop','Hakone\'s traditional wood mosaic craft. Make a coaster or small box at a workshop in Hatajuku.','~¥1,500–3,000','1 hr','Tue Feb 16','Hakone yosegi workshop',{url:gmap('Hatajuku Yosegi Kaikan')}),
+ A('h-onsen','hakone','nature','both','Tenzan day-use onsen','Big outdoor rock baths by the river if you want a second hot-spring spot. Tattoo-friendly sections vary, so check first.','~¥1,500 pp','2 hrs','Wed Feb 17 evening','Tenzan Tohji-kyo',{url:gmap('Tenzan Tohji-kyo Hakone')}),
+ // Nagano
+ A('n-monkeys','nagano','nature','both','Snow monkeys + Obuse sake + Hokusai day tour','Guided day from Nagano Station: Jigokudani, lunch and a sake tasting at a historic Obuse brewery, and the Hokusai Museum. Replaces the DIY plan, so skip Matsumoto if you book it.','~¥24,800 pp','Full day','Fri Feb 19 (alternative)','snow monkeys Obuse sake tour Nagano'),
+ A('n-kusama','nagano','art','both','Yayoi Kusama at Matsumoto City Museum of Art','Kusama is from Matsumoto, and the museum has a permanent collection of her work. The polka-dot building and vending machine are worth the photo.','~¥410–1,000','1.5 hrs','Fri Feb 19, Matsumoto','Matsumoto City Museum of Art',{url:gmap('Matsumoto City Museum of Art')}),
+ A('n-okaidan','nagano','culture','both','Zenkoji Okaidan: the pitch-black tunnel','Walk through total darkness under the main hall, feeling for the "key to paradise" on the wall.','~¥500','30 min','Thu Feb 18 afternoon','Zenkoji Okaidan',{url:gmap('Zenkoji Temple Nagano')}),
+ A('n-asaji','nagano','culture','both','Zenkoji morning service (O-asaji)','Dawn ceremony where the head priest passes and touches your head with his rosary for blessing.','Free','1 hr, at dawn','Fri Feb 19, before the monkeys','Zenkoji morning service'),
+ A('n-soba','nagano','food','both','Soba-making class','Nagano is famous for buckwheat. Mix, roll and cut your own noodles, then eat them.','~¥4,000–6,000 pp','1.5 hrs','Thu Feb 18 evening','Nagano soba making class'),
+ A('n-sake','nagano','food','both','Sake tasting near Zenkoji','Nishinomon (Yoshinoya) brewery sits a few minutes from the temple gate and runs a tasting shop.','~¥500–1,000','45 min','Thu Feb 18','Nishinomon Yoshinoya brewery',{url:gmap('Yoshinoya Nishinomon Nagano')}),
+ A('n-shibu','nagano','nature','both','Shibu Onsen bath crawl','Old onsen town by the monkey park with nine public baths. Stop for an hour after Jigokudani.','~¥500','1 hr','Fri Feb 19','Shibu Onsen',{url:gmap('Shibu Onsen')}),
+ // Osaka
+ A('o-usj','osaka','anime','both','Universal Studios Japan + Express Pass','Super Nintendo World (Mario Kart, Donkey Kong Country), Harry Potter and seasonal anime collabs. Express Pass is the difference between 6 rides and 15.','~¥9,000 + Express ¥15,000+','Full day','Sun Feb 21','Universal Studios Japan Express Pass',{url:'https://www.usj.co.jp/web/en/us'}),
+ A('o-foodtour','osaka','food','both','Dotonbori + Shinsekai street food tour','Takoyaki, kushikatsu and okonomiyaki with a local guide. Some versions include an okonomiyaki cooking stop.','~¥10,000–15,000 pp','3 hrs','Sat Feb 20 evening','Osaka street food tour Dotonbori'),
+ A('o-tako','osaka','food','both','Takoyaki-making class in Shinsaibashi','Small class hosted by a former sake-brewery worker. Wagyu topping upgrade available.','~¥6,000 pp','1.5 hrs','Sat Feb 20','Osaka takoyaki class'),
+ A('o-kuromon','osaka','food','carly','Kuromon Market','Osaka\'s kitchen: grilled scallops, wagyu skewers, strawberries in season. Go before noon.','Pay as you graze','1–2 hrs','Mon Feb 22 morning','Kuromon Market',{url:gmap('Kuromon Ichiba Market')}),
+ A('o-denden','osaka','anime','robbie','Den Den Town (Nipponbashi)','Osaka\'s Akihabara: Super Potato retro games, figure shops and arcades. 10 min walk from Dotonbori.','Free','2 hrs','Sat Feb 20','Den Den Town Osaka',{url:gmap('Den Den Town Osaka')}),
+ A('o-pokemon','osaka','anime','both','Nintendo Osaka + Pokémon Center Osaka DX','Both in Daimaru Shinsaibashi. Pokémon Café is in the same building and needs a reservation.','Free','1–2 hrs','Sat Feb 20','Nintendo Osaka Daimaru Shinsaibashi',{url:gmap('Nintendo Osaka Daimaru Shinsaibashi')}),
+ A('o-umeda','osaka','shop','carly','Umeda shopping: Hankyu, Grand Front, LUCUA','Next to the hotel. Hankyu Umeda\'s basement food hall is one of the best in Japan.','Free to browse','2 hrs','Sat Feb 20 or Mon Feb 22 morning','Hankyu Umeda',{url:gmap('Hankyu Umeda Main Store')}),
+ A('o-ume','osaka','art','carly','Osaka Castle plum grove','About 1,270 ume trees under the castle, usually in bloom in late February.','Free (castle ¥600)','1.5 hrs','Mon Feb 22 morning','Osaka Castle Park plum grove',{url:gmap('Osaka Castle Park Plum Grove')}),
+ A('o-sky','osaka','nature','both','Umeda Sky Building Floating Garden','Open-air rooftop ring 170m up, walking distance from the hotel. Best at dusk.','~¥2,000 pp','1 hr','Sat Feb 20','Umeda Sky Building',{url:gmap('Umeda Sky Building')}),
+ // Kyoto
+ A('k-nintendo','kyoto','anime','robbie','Nintendo Museum','Nintendo\'s history from hanafuda cards to Switch, plus giant interactive games. In Ogura, about 25 min from Kyoto Station. Lottery tickets only.','¥3,300 pp','3 hrs','Mon Feb 22 afternoon','Nintendo Museum tickets',{url:'https://museum.nintendo.com/en/'}),
+ A('k-inari','kyoto','culture','both','Fushimi Inari at sunrise','The torii tunnels are open 24 hours and nearly empty before 7am. Fushimi Inari station is on the way to Kyoto Station.','Free, or ~¥13,000 guided','2 hrs','Wed Feb 24, 6:30am before departure','Fushimi Inari early morning tour'),
+ A('k-tea','kyoto','culture','carly','Tea ceremony in kimono','A tea master walks you through matcha in a traditional room, kimono dressing included.','~€70 pp','1.5 hrs','Mon Feb 22 afternoon','Kyoto tea ceremony kimono'),
+ A('k-nishiki','kyoto','food','carly','Nishiki Market food tour','Tamagoyaki, pickles, sesame and sake samples down "Kyoto\'s kitchen" with a guide who explains it.','~$70–155 pp','2–3 hrs','Mon Feb 22 midday','Nishiki Market food tour'),
+ A('k-fushimi-sake','kyoto','food','both','Fushimi sake district + Gekkeikan museum','Old brewery canals, a small museum and tastings. Pairs with Fushimi Inari.','~¥600','1.5 hrs','With Fushimi Inari','Gekkeikan Okura Sake Museum',{url:gmap('Gekkeikan Okura Sake Museum')}),
+ A('k-manga','kyoto','anime','robbie','Kyoto International Manga Museum','A former school filled with 50,000 manga you can pull off the shelves and read. Rotating exhibitions.','~¥1,200','1.5 hrs','Mon Feb 22','Kyoto International Manga Museum',{url:gmap('Kyoto International Manga Museum')}),
+ A('k-wagashi','kyoto','food','carly','Wagashi sweets class','Shape seasonal Kyoto sweets (plum blossoms in February) and eat them with matcha.','~¥4,000–6,000 pp','1 hr','Mon Feb 22','Kyoto wagashi making class'),
+ A('k-gion','kyoto','culture','both','Gion evening walking tour','Hanamikoji and Shirakawa with a guide who knows the geiko houses and teahouse etiquette.','~¥5,000 pp','1.5 hrs','Mon Feb 22 evening, before Pontocho','Gion walking tour'),
+ A('k-kitano','kyoto','art','carly','Kitano Tenmangu plum garden','About 1,500 plum trees, Kyoto\'s best ume spot, usually near peak in late February.','~¥1,000','1 hr','Mon Feb 22','Kitano Tenmangu plum garden',{url:gmap('Kitano Tenmangu')})
+];
+
+
+
+/* ---------- visual data ---------- */
+const KANA={tokyo:'トーキョー',hakone:'ハコネ',nagano:'ナガノ',osaka:'オーサカ',kyoto:'キョート'};
+const CITY_IMG={tokyo:'tokyo',hakone:'hakone',nagano:'nagano',osaka:'osaka',kyoto:'kyoto'};
+const CAT_K={food:'食',culture:'武',anime:'漫',cars:'車',art:'花',shop:'買',music:'音',nature:'湯'};
+const ACT_IMG={'t-sumo':'sumo','t-daikoku':'daikoku','t-samurai':'samurai','t-samurai-pro':'samurai','t-sushi':'sushi-counter','t-wagyu':'otoro','t-ikebana':'ikebana','t-teamlab':'teamlab','t-akiba':'akiba','t-listening':'records','t-ginza-shop':'tokyo',
+ 'h-pola':'openair','h-torii':'lake-ashi','h-onsen':'ryokan','h-cook':'matcha',
+ 'n-monkeys':'monkeys','n-kusama':'matsumoto','n-shibu':'ryokan',
+ 'o-usj':'usj','o-foodtour':'osaka','o-tako':'takoyaki','o-ume':'ume',
+ 'k-inari':'inari','k-tea':'matcha','k-gion':'gion','k-kitano':'ume'};
+const EV_IMG={'hanegi-ume':'ume','yushima-ume':'ume','odawara-ume':'lake-ashi','expo70-ume':'ume'};
+const HL=[
+ {img:'usj',wide:1,date:'02.21 SUN',title:'Universal Studios Japan',sub:'Osaka · Super Nintendo World',go:'o-usj'},
+ {img:'daikoku',date:'02.13 SAT',title:'Daikoku PA night meet',sub:'Yokohama',go:'t-daikoku'},
+ {img:'otoro',date:'02.15 MON',title:'Valentine’s omakase',sub:'Tokyo · otoro'},
+ {img:'ryokan',date:'02.16 TUE',title:'Ryokan + onsen',sub:'Hakone'},
+ {img:'lake-ashi',date:'02.17 WED',title:'Fuji over Lake Ashi',sub:'Hakone loop'},
+ {img:'monkeys',date:'02.19 FRI',title:'Snow monkeys',sub:'Jigokudani',go:'n-monkeys'},
+ {img:'amanohashidate',date:'02.23 TUE',title:'Amanohashidate',sub:'Kyoto day trip'}
+];
+const CREDITS=[
+ ['tokyo','Basile Morin','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Illuminated_street_corner_at_blue_hour_-_facade_of_the_building_Fujiya_in_Ginza_Chuo-ku_Tokyo_Japan.jpg'],
+ ['hakone','Kentagon','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:LakeAshi_and_MtFuji_Hakone.JPG'],
+ ['nagano','Asteiner','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Onsen_Macaque.JPG'],
+ ['osaka','Ewong17','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Dotonbori_at_night_time.jpg'],
+ ['kyoto','ttshr1970','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Hokan-ji,_Goju-no-to_(Five-storied_Pagoda)_-2_(March_2016)_-_panoramio.jpg'],
+ ['usj','Jpatokal','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:USJ_Super_Nintendo_World_overview.jpg'],
+ ['daikoku','James086','CC BY-SA 2.0','https://www.flickr.com/photos/81168141@N00/873016647'],
+ ['otoro','Zheng Zhou','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Maguro_Otoro_(fatty_tuna)_Nigiri.jpg'],
+ ['ryokan','Markmark28','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Tsurunoyu_onsen_rotenburo.JPG'],
+ ['lake-ashi','Quercus acuta','CC0','https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Lake_Ashi.jpg'],
+ ['monkeys','Benhui31','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Macaca_fuscata_(Jigokudani_Yaen-koen)_2018.jpg'],
+ ['amanohashidate','663highland','CC BY 2.5','https://commons.wikimedia.org/wiki/File:Amanohashidate_view_from_Mt_Moju02s3s4592.jpg'],
+ ['matsumoto','663highland','CC BY 2.5','https://commons.wikimedia.org/wiki/File:Matsumoto_Castle05s5s4592.jpg'],
+ ['inari','Basile Morin','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg'],
+ ['sumo','江戸村のとくぞう','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Yokoduna_Keiko_Soken-62.jpg'],
+ ['samurai','VSgio','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:IAIDO_13.jpg'],
+ ['sushi-counter','Bobby.Creations','CC BY 4.0','https://commons.wikimedia.org/wiki/File:Sushi_Masa_by_Ki-setsu_Interior_Omakase_Counter.jpg'],
+ ['ikebana','Joe Mabel','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Ikebana_-_Yoshiko_Nakamura_01B.jpg'],
+ ['ume','rumpleteaser','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Ume_(plum)_Blossoms_(110506857).jpg'],
+ ['teamlab','Sasa0403','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Photos_at_teamlab_planets_tokyo.jpg'],
+ ['akiba','ElHeineken','CC BY 4.0','https://commons.wikimedia.org/wiki/File:Akihabara_Night.jpg'],
+ ['records','Fabien Barral','CC0','https://commons.wikimedia.org/wiki/File:Vinyl_collection_at_a_record_store_(Unsplash).jpg'],
+ ['takoyaki','sayo ts','CC0','https://commons.wikimedia.org/wiki/File:Takoyaki_dish.jpg'],
+ ['matcha','WorldContributor','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Japanese_cup_of_matcha_during_the_tea_ceremony.jpg'],
+ ['gion','Yiannis Theologos Michellis','CC0','https://commons.wikimedia.org/wiki/File:Japan_Road_Through_Gion_(14125414632).jpg'],
+ ['openair','Suicasmo','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Hakone_Open-air_Museum_20211202-8.jpg'],
+ ['hotel-tokyo','J o','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Mitsui_Garden_Hotel_Ginza_Premier_Moderate_bedroom_20151223-001.jpg'],
+ ['hotel-nagano','HMnagano','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Hmn001.jpg'],
+ ['hotel-osaka','Yama0904','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:%E6%A2%85%E7%94%B0%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3.jpg'],
+ ['hotel-kyoto','J o','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Hotel_The_Celestine_Kyoto_Gion_20220703-001.jpg']
+];
+
+/* ---------- helpers ---------- */
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const dot=s=>s.slice(5,7)+'.'+s.slice(8,10);
+const wd=s=>WD[pd(s).getUTCDay()];
+const todayJST=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const START='2027-02-13', END='2027-02-24';
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const cityOf=id=>CITIES.find(c=>c.id===id)||{en:id,kj:''};
+function tileHTML({img,wide,stk,stkK,title,sub,data,typeK,alt,saved}){
+  const inner=img?'<img src="'+IMG(img)+'" alt="" loading="lazy">':'<span class="big">'+esc(typeK||'旅')+'</span>';
+  return '<button class="tile'+(wide?' wide':'')+(img?'':' type'+(alt?' alt':''))+'" '+data+'>'+inner+
+    (stk?'<span class="stk'+(stkK?' k':'')+'">'+esc(stk)+'</span>':'')+(saved?'<span class="saved-dot" aria-label="Saved">♥</span>':'')+
+    '<span class="cap"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
+}
+
+/* ---------- home ---------- */
+(function(){
+  const until=dayDiff(todayJST,START);
+  $('#countdown').innerHTML=until>0?'<b>'+until+'</b><span>Days<br>to <em>Narita</em></span>'
+    :todayJST<=END?'<b>'+(dayDiff(START,todayJST)+1)+'</b><span>Day<br>of <em>12</em></span>':'<b>帰</b><span>Welcome<br><em>home</em></span>';
+  $('#cities').innerHTML=CITIES.map(c=>'<a class="city'+(todayJST>=c.from&&todayJST<c.to?' now':'')+'" href="#hotels"><img src="'+IMG(CITY_IMG[c.id])+'" alt=""><span class="kana">'+KANA[c.id]+'</span><span class="kj">'+c.kj+'</span><span class="dt">'+dot(c.from)+' — '+dot(c.to)+'</span></a>').join('');
+  $('#highlights').innerHTML=HL.map((h,i)=>tileHTML({img:h.img,wide:h.wide,stk:h.date,title:h.title,sub:h.sub,data:'data-hl="'+i+'"'})).join('');
+  $('#highlights').onclick=e=>{const t=e.target.closest('[data-hl]');if(!t)return;const h=HL[+t.dataset.hl];if(h.go)openAct(h.go);else location.hash='#home'};
+  $('#todo').innerHTML=TODO.map(t=>'<div><span class="w'+(t.when==='NOW'?'':' later')+'">'+t.when+'</span><span><b>'+esc(t.title)+'</b><small>'+esc(t.body)+'</small></span></div>').join('');
+  let last='';
+  $('#daylist').innerHTML=DAYS.map(d=>{
+    const c=cityOf(d[0]);let head='';
+    if(d[0]!==last){last=d[0];head='<span class="daycity">'+c.kj+' '+KANA[d[0]]+'</span>'}
+    return head+'<details'+(d[1]===todayJST?' class="today" open':'')+'><summary><span class="d"><i>'+wd(d[1])+'</i>'+dot(d[1])+'</span><b>'+esc(d[2])+'</b></summary><div class="pl">'+d[3].map(p=>'<span>'+esc(p)+'</span>').join('')+'</div></details>'
+  }).join('');
+  $('#credits').innerHTML=CREDITS.map(c=>'<li>'+esc(c[0])+': <a href="'+esc(c[3])+'" target="_blank" rel="noopener">'+esc(c[1])+'</a>, '+esc(c[2])+'</li>').join('');
+})();
+
+/* ---------- flights ---------- */
+$('#flights').innerHTML=
+ '<div class="pass empty"><div class="main"><div class="kvs"><div><small>Outbound</small><span>SAT 02.13 arrive</span></div></div><div class="legs-r"><div class="c">USA<small>Home</small></div><div class="line"></div><div class="c">TYO<small>Tokyo</small></div></div><div class="kvs"><div><small>Flight</small><span>Not added yet</span></div></div></div><div class="stub"><span>往路</span></div></div>'+
+ '<div class="pass"><div class="main"><div class="kvs"><div><small>Return</small><span>WED 02.24</span></div><div><small>Flight</small><span>UA78</span></div></div><div class="legs-r"><div class="c">NRT<small>17:15</small></div><div class="line"></div><div class="c">EWR<small>15:55</small></div></div><div class="kvs"><div><small>Leave Kyoto</small><span>by 11:00</span></div><div><small>At Narita</small><span>~15:00</span></div></div></div><div class="stub"><span>復路</span></div></div>';
+const TAGS={ex:'<span class="bk ex">SMART-EX</span>',st:'<span class="bk">STATION</span>',bk:'<span class="bk ex">BOOK JAN</span>'};
+$('#legs').innerHTML=LEGS.map(g=>'<div><span class="d">'+esc(g.d)+'</span><div><b>'+esc(g.t)+'</b><ul>'+g.l.map(l=>'<li><span>'+esc(l[0])+'</span><em>'+esc(l[1])+(TAGS[l[2]]||'')+'</em></li>').join('')+'</ul></div></div>').join('');
+
+/* ---------- hotels ---------- */
+const HOTEL_IMG={tokyo:['hotel-tokyo','Your hotel · Moderate room'],hakone:['hakone','Area photo · no hotel photo available'],nagano:['hotel-nagano','Your hotel'],osaka:['hotel-osaka','Umeda Garden tower · hotel on floors 4–8'],kyoto:['hotel-kyoto','Your hotel · Gion entrance']};
+$('#hotels').innerHTML=CITIES.map(c=>'<div class="stay"><img src="'+IMG(HOTEL_IMG[c.id][0])+'" alt="'+esc(c.hotel)+'" loading="lazy"><span class="photo-note">'+esc(HOTEL_IMG[c.id][1])+'</span><div class="in"><div class="top"><span class="kj">'+c.kj+'</span><span class="n">'+c.n+'<small>NIGHTS</small></span></div><div><span class="stk" style="position:static;display:inline-block;margin-bottom:8px">'+esc(c.type)+'</span><h4>'+esc(c.hotel)+'</h4><div class="row"><div class="dates">IN '+wd(c.from)+' '+dot(c.from)+' → OUT '+wd(c.to)+' '+dot(c.to)+'</div><a class="btn" target="_blank" rel="noopener" href="'+gmap(c.hotel)+'">Map ↗</a></div></div></div></div>').join('');
+
+/* ---------- saved (shared via db) ---------- */
+let saved={}, savedDoc=null, canSave=false; const onSaved=[];
+const renderSaved=()=>onSaved.forEach(f=>f());
+function toggleSave(id){
+  if(!savedDoc||!canSave)return;
+  const next=Object.assign({},saved); if(next[id])delete next[id];else next[id]=true;
+  saved=next;renderSaved();
+  savedDoc.set({items:next}).catch(()=>{canSave=false;renderSaved()});
+}
+
+/* ---------- sheet ---------- */
+let sheetId=null;
+function closeSheet(){$('#sheet-root').innerHTML='';sheetId=null;document.body.style.overflow=''}
+function openSheet(o){
+  sheetId=o.saveId;
+  const hero=o.img?'<div class="hero"><img src="'+IMG(o.img)+'" alt=""></div>':'<div class="hero type"><span>'+esc(o.typeK)+'</span></div>';
+  $('#sheet-root').innerHTML='<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(o.title)+'"><button class="x" data-close aria-label="Close">✕</button>'+hero+
+   '<div class="body"><div style="display:flex;gap:6px;flex-wrap:wrap">'+o.chips.map(c=>'<span class="tag">'+c+'</span>').join('')+'</div><h3>'+esc(o.title)+'</h3>'+(o.when?'<div class="mono" style="font-weight:700">'+esc(o.when)+'</div>':'')+'<p>'+esc(o.body)+'</p><div class="facts">'+o.facts.filter(f=>f[1]).map(f=>'<div class="'+(f[2]||'')+'"><small>'+f[0]+'</small><span>'+esc(f[1])+'</span></div>').join('')+'</div>'+
+   '<div class="btns">'+o.links+(o.saveId?'<button class="btn heart" data-save="'+esc(o.saveId)+'" aria-pressed="'+!!saved[o.saveId]+'"'+(canSave?'':' disabled')+'>♥ '+(saved[o.saveId]?'Saved':'Save')+'</button>':'')+'</div></div></div>';
+  document.body.style.overflow='hidden';
+  $('#sheet-root .x').focus();
+}
+$('#sheet-root').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]'))return closeSheet();
+  const b=e.target.closest('[data-save]');if(b){toggleSave(b.dataset.save);b.setAttribute('aria-pressed',!!saved[b.dataset.save]);b.textContent='♥ '+(saved[b.dataset.save]?'Saved':'Save')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function openAct(id){
+  const a=ACTS.find(x=>x.id===id);if(!a)return;const ex=a.extra||{};const c=cityOf(a.city);
+  openSheet({img:ACT_IMG[a.id],typeK:CAT_K[a.cat],title:a.title,body:a.body,saveId:a.id,
+    chips:['<b>'+c.kj+'</b> '+esc(c.en),'<b>'+CAT_K[a.cat]+'</b> '+esc(CATS[a.cat]),a.who==='both'?'Both':a.who==='carly'?'Carly':'Robbie'],
+    facts:[['Price',a.price],['Time',a.dur],['Fits',a.fit,'full fit']],
+    links:(ex.url?'<a class="btn red" target="_blank" rel="noopener" href="'+esc(ex.url)+'">Open ↗</a>':'')+'<a class="btn" target="_blank" rel="noopener" href="'+viator(a.q)+'">Viator</a><a class="btn" target="_blank" rel="noopener" href="'+gyg(a.q)+'">GYG</a>'});
+}
+
+/* ---------- activities ---------- */
+let fCity='all',fCat='all';
+function chips(el,list,get,set,after){
+  const draw=()=>{el.innerHTML=list.map(([k,l,kk])=>'<button data-k="'+k+'" aria-pressed="'+(get()===k)+'">'+(kk?'<span class="k">'+kk+'</span>':'')+esc(l)+'</button>').join('')};
+  draw();el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.k);draw();after()};
+}
+chips($('#f-city'),[['all','All']].concat(CITIES.map(c=>[c.id,c.en,c.kj])).concat([['saved','Saved','♥']]),()=>fCity,v=>fCity=v,()=>renderActs());
+chips($('#f-cat'),[['all','Everything']].concat(Object.entries(CATS).map(([k,v])=>[k,v,CAT_K[k]])).concat([['robbie','Robbie'],['carly','Carly']]),()=>fCat,v=>fCat=v,()=>renderActs());
+function renderActs(){
+  const list=ACTS.filter(a=>(fCity==='all'||(fCity==='saved'?saved[a.id]:a.city===fCity))&&(fCat==='all'||a.cat===fCat||(fCat==='robbie'&&a.who!=='carly')||(fCat==='carly'&&a.who!=='robbie')));
+  const n=ACTS.filter(a=>saved[a.id]).length;
+  $('#act-count').textContent=list.length+' / '+ACTS.length+(n?' · ♥ '+n:'');
+  $('#acts').innerHTML=list.length?list.map((a,i)=>tileHTML({img:ACT_IMG[a.id],typeK:CAT_K[a.cat],alt:i%2,stk:CAT_K[a.cat]+' '+cityOf(a.city).kj,stkK:1,title:a.title,sub:a.price,saved:saved[a.id],data:'data-act="'+a.id+'"'})).join('')
+    :'<div class="empty" style="grid-column:1/-1">'+(fCity==='saved'?'Nothing saved yet':'No matches')+'</div>';
+}
+$('#acts').onclick=e=>{const t=e.target.closest('[data-act]');if(t)openAct(t.dataset.act)};
+onSaved.push(renderActs);renderActs();
+
+/* ---------- events (db) ---------- */
+const ECAT={anime:['漫','Anime & manga'],games:['遊','Games'],film:['映','Film'],music:['音','Music'],art:['芸','Art'],food:['食','Food'],floral:['花','Flowers'],shopping:['買','Shopping'],festival:['祭','Festival']};
+const STATUS={confirmed:'Confirmed',likely:'Dates TBC',watch:'Watching'};
+let fEv='all',EVENTS=[],evLoaded=false;
+chips($('#f-ev'),[['all','All'],['robbie','Robbie'],['carly','Carly']].concat(CITIES.map(c=>[c.id,c.en,c.kj])).concat([['saved','Saved','♥']]),()=>fEv,v=>fEv=v,()=>renderEvents());
+const evWhen=e=>e.start?(dot(e.start)+(e.end&&e.end!==e.start?' — '+dot(e.end):'')):e.end?('THRU '+dot(e.end)):'TBC';
+function renderEvents(){
+  const st=$('#ev-status');
+  const list=EVENTS.filter(e=>fEv==='all'||(fEv==='saved'?saved['ev:'+e.id]:(fEv==='robbie'||fEv==='carly')?(e.who===fEv||e.who==='both'):e.city===fEv));
+  if(evLoaded){st.hidden=EVENTS.length>0;st.textContent='No events tracked yet. New finds land here every Monday.'}
+  $('#events').innerHTML=list.map((e,i)=>{const k=(ECAT[e.cat]||['祭'])[0];return tileHTML({img:EV_IMG[e.id],typeK:k,alt:i%2,stk:evWhen(e),title:e.title,sub:(cityOf(e.city).en||'')+' · '+(STATUS[e.status]||''),saved:saved['ev:'+e.id],data:'data-ev="'+esc(e.id)+'"'})}).join('')
+    ||(evLoaded&&EVENTS.length?'<div class="empty" style="grid-column:1/-1">No matches</div>':'');
+}
+$('#events').onclick=ev=>{const t=ev.target.closest('[data-ev]');if(!t)return;const e=EVENTS.find(x=>x.id===t.dataset.ev);if(!e)return;const c=cityOf(e.city);const k=ECAT[e.cat]||['祭','Event'];const u=safeUrl(e.url);
+  openSheet({img:EV_IMG[e.id],typeK:k[0],title:e.title,body:e.summary,saveId:'ev:'+e.id,when:evWhen(e)+' · '+(STATUS[e.status]||''),
+    chips:['<b>'+esc(c.kj||'')+'</b> '+esc(c.en),'<b>'+k[0]+'</b> '+esc(k[1]),e.who==='both'?'Both':e.who==='carly'?'Carly':'Robbie'],
+    facts:[['Where',e.venue,'full'],['Tickets',e.tickets,'full'],['Fits',e.fit,'full fit']],
+    links:u?'<a class="btn red" target="_blank" rel="noopener" href="'+esc(u)+'">Details ↗</a>':''})};
+onSaved.push(renderEvents);
+
+(async()=>{
+  const st=$('#ev-status');
+  try{saved=JSON.parse(localStorage.getItem('jhq-saved')||'{}')||{}}catch(e){saved={}}
+  canSave=true;
+  savedDoc={set:d=>{try{localStorage.setItem('jhq-saved',JSON.stringify(d.items))}catch(e){};return Promise.resolve()}};
+  renderSaved();
+  try{
+    const r=await fetch('events.json?t='+Date.now(),{cache:'no-store'});
+    EVENTS=(await r.json()).sort((a,b)=>String(a.start||'9').localeCompare(String(b.start||'9')));
+  }catch(e){st.textContent='The event list could not be loaded. Check your connection.';evLoaded=false;return}
+  evLoaded=true;renderEvents();
+})();
+
+/* ---------- routing ---------- */
+const VIEWS=['home','flights','hotels','activities','events'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  closeSheet();
+  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+
+</body>
+</html>
