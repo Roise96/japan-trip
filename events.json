@@ -1,5 +1,20 @@
 [
  {
+  "cat": "anime",
+  "city": "tokyo",
+  "end": "2027-03-28",
+  "fit": "Sat Feb 13 or Sun Feb 14, any Shibuya slot",
+  "start": "2027-02-06",
+  "status": "confirmed",
+  "summary": "Interactive show for the manga's 40th anniversary: you 'transfer into' Maruko's class 3-4. Open 11:00–20:00 (last entry 19:30).",
+  "tickets": "Price and on-sale date not announced yet (official site says Coming Soon).",
+  "title": "Chibi Maruko-chan 40th Anniversary Exhibition",
+  "url": "https://www.timeout.jp/tokyo/ja/news/chibi-maruko-chan-interactive-exhibition-120326",
+  "venue": "Tokyu Plaza Shibuya 3F (Shibuya Fukuras)",
+  "who": "both",
+  "id": "chibi-maruko-40th"
+ },
+ {
   "cat": "floral",
   "city": "osaka",
   "end": "2027-03-07",
@@ -43,6 +58,36 @@
   "venue": "Hanegi Park, Setagaya (Umegaoka Station, one stop from Shimokitazawa area)",
   "who": "carly",
   "id": "hanegi-ume"
+ },
+ {
+  "cat": "games",
+  "city": "tokyo",
+  "end": "2027-04-04",
+  "fit": "Mon Feb 15, paired with Mariko Mori (same building)",
+  "start": "2027-02-05",
+  "status": "confirmed",
+  "summary": "Square Enix's official 25th-anniversary show with art, Keyblade replicas and exclusive merch. It's in the same tower as the Mariko Mori show and the observation deck.",
+  "tickets": "Timed-entry tickets, first come first served on e+. On sale now until Feb 4, 2027 at 23:59 JST (9:59am ET). Same-day tickets ¥3,600–3,900 if any are left. Some early-February slots have already sold out.",
+  "title": "Kingdom Hearts 25th Anniversary Exhibition",
+  "url": "https://eplus.jp/kh25th-exhibition/",
+  "venue": "Mori Arts Center Gallery, Roppongi Hills Mori Tower 52F",
+  "who": "robbie",
+  "id": "kingdom-hearts-25th"
+ },
+ {
+  "cat": "floral",
+  "city": "kyoto",
+  "end": "",
+  "fit": "Mon Feb 22 afternoon after arriving in Kyoto (garden closes 16:00)",
+  "start": "",
+  "status": "likely",
+  "summary": "Kyoto's best-known plum garden, about 1,500 trees, opens from early February 2027 (exact date not announced). Admission includes tea and a sweet.",
+  "tickets": "¥1,500 adults, includes tea and sweet. 9:00–16:00, last entry 15:40.",
+  "title": "Kitano Tenmangu plum garden (Hana no Niwa) opening",
+  "url": "https://www.kitanotenmangu.or.jp/",
+  "venue": "Kitano Tenmangu shrine, Kamigyo",
+  "who": "carly",
+  "id": "kitano-ume"
  },
  {
   "cat": "anime",
@@ -107,11 +152,11 @@
  {
   "cat": "festival",
   "city": "nagano",
-  "end": "",
-  "fit": "Thu Feb 18 or Fri Feb 19 evening, if dates line up",
-  "start": "",
-  "status": "watch",
-  "summary": "Thousands of lanterns and lit-up temple buildings, held every year for the 1998 Winter Olympics. 2026 ran Feb 20–23; 2027 dates not announced. If it starts by Feb 19 it lands on your Nagano nights.",
+  "end": "2027-02-14",
+  "fit": "Doesn't fit: ends Feb 14, four days before you reach Nagano on Feb 18",
+  "start": "2027-02-10",
+  "status": "likely",
+  "summary": "Travel sites list the 2027 festival (24th edition) as Feb 10–14, 6–9pm, so it ends before your Nagano stay (Feb 18–20). The city's own page hasn't posted the dates yet, so keep an eye out for a change.",
   "tickets": "Free, 6–9pm",
   "title": "Nagano Lantern Festival (Toukasai)",
   "url": "https://db.go-nagano.net/en/topics_detail6/id=16648",
@@ -178,6 +223,21 @@
   "venue": "CREVIA BASE Tokyo, Toyosu",
   "who": "both",
   "id": "tim-burton-labyrinth"
+ },
+ {
+  "cat": "games",
+  "city": "tokyo",
+  "end": "2027-03-10",
+  "fit": "Only Sat Feb 20, as a detour on the Nagano→Osaka transfer (Ikebukuro is about 20 min from Tokyo Station). Tight.",
+  "start": "2027-02-19",
+  "status": "confirmed",
+  "summary": "First large exhibition for the cult indie RPG, built as a walk-through space. It opens after your main Tokyo stay, so the only chance is the Feb 20 Tokyo Station transfer.",
+  "tickets": "Timed entry on e+. General sale opened Dec 18, 2026 at 12:00 JST (Dec 17, 10pm ET), first come first served, max 2 per slot. Slots that sold out in the lotteries are not offered.",
+  "title": "UNDERTALE MUSEUM (first large Undertale exhibition)",
+  "url": "https://eplus.jp/undertale-museum/",
+  "venue": "Sunshine City Exhibition Hall A, Ikebukuro",
+  "who": "robbie",
+  "id": "undertale-museum"
  },
  {
   "cat": "anime",
