@@ -22,7 +22,7 @@
   "start": "2027-02-06",
   "status": "likely",
   "summary": "About 600 plum trees and plum-themed sweets, beside Taro Okamoto's giant Tower of the Sun. You can book the inside of the tower too, a pop-art landmark.",
-  "tickets": "Park ~¥260. Tower interior needs a reservation.",
+  "tickets": "Park admission rose to ¥450 for adults from April 2026 (was ¥260). The Tower of the Sun interior needs a reservation. The 2027 dates usually come out in late January (2026 ran Feb 7–Mar 8).",
   "title": "Expo '70 Park plum festival + Tower of the Sun",
   "url": "https://www.google.com/maps/search/?api=1&query=Tower%20of%20the%20Sun%20Osaka",
   "venue": "Expo '70 Commemorative Park, Suita",
@@ -60,6 +60,21 @@
   "id": "hanegi-ume"
  },
  {
+  "cat": "floral",
+  "city": "kyoto",
+  "end": "2027-03-22",
+  "fit": "Mon Feb 22 afternoon on arrival in Kyoto (about 15 min by taxi from Kyoto Station), as an alternative or add-on to Kitano Tenmangu",
+  "start": "2027-02-18",
+  "status": "confirmed",
+  "summary": "About 150 weeping plum trees cascade over moss in the shrine's garden, with camellias in bloom too. It's one of Kyoto's most photogenic plum spots.",
+  "tickets": "Garden admission about ¥1,000 for adults, paid at the gate. No advance booking.",
+  "title": "Jonangu weeping plum and camellia festival",
+  "url": "https://www.jonangu.com/",
+  "venue": "Jonangu shrine garden, Fushimi (south Kyoto)",
+  "who": "carly",
+  "id": "jonangu-ume"
+ },
+ {
   "cat": "games",
   "city": "tokyo",
   "end": "2027-04-04",
@@ -88,6 +103,21 @@
   "venue": "Kitano Tenmangu shrine, Kamigyo",
   "who": "carly",
   "id": "kitano-ume"
+ },
+ {
+  "cat": "anime",
+  "city": "osaka",
+  "end": "2027-02-21",
+  "fit": "Sat Feb 20 (afternoon or evening in Namba). Feb 21 is USJ.",
+  "start": "2027-02-06",
+  "status": "confirmed",
+  "summary": "Original art from the hit romance manga (now an anime), Osaka run. Open 11:00–20:00; closes at 17:00 on the final day, Feb 21.",
+  "tickets": "¥1,200, sold as e+ smartphone tickets. On sale now (general sale opened Dec 11, 2026 at 17:00 JST, 3am ET). Advance sales end Feb 5, 2027 at 23:59 JST (9:59am ET). After that, tickets are sold at the door only if any are left.",
+  "title": "Koori no Jōheki (The Ice Wall) original manga art exhibition",
+  "url": "https://eplus.jp/korinojoheki-ex/",
+  "venue": "Namba Marui 5F event space, Namba",
+  "who": "both",
+  "id": "koori-no-joheki-osaka"
  },
  {
   "cat": "anime",
